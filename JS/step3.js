@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const chickenCardSection= document.getElementById('ChickenCardSection');
+    const chickenCardSection = document.getElementById('ChickenCardSection');
     const beefCardSection = document.getElementById('BeefCardSection');
     const pigCardSection = document.getElementById('PigCardSection');
     const fishCardSection = document.getElementById('FishCardSection');
@@ -8,61 +8,190 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 1. 尺寸資料陣列
     const chickenItems = [
-        { id: "roasted", name: "香烤雞肉", img: "Assets/img/bread.png" },
-        { id: "size_12", name: "12吋", img: "Assets/img/bread.png" }
+        {
+            id: "roasted", name: "香烤雞肉",
+            img: "Assets/img/roasted.png",
+            desc: "香嫩雞胸排",
+            price: "$128"
+        },
+        {
+            id: "teriyaki",
+            name: "照燒雞肉",
+            img: "Assets/img/teriyaki.png",
+            desc: "照燒鮮嫩柳條",
+            price: "$131"
+        },
+        {
+            id: "chicken strips",
+            name: "鮮嫩雞柳",
+            img: "Assets/img/chicken strips.png",
+            desc: "鮮嫩雞柳條",
+            price: "$128"
+            
+        },
+        {
+            id: "sliced ​​chicken",
+            name: "嫩切雞肉",
+            img: "Assets/img/sliced ​​chicken.png",
+            desc: "鮮嫩雞肉切片",
+            price: "$113"
+            
+        },
     ];
 
     // 2. 口味資料陣列（支援詳細介紹文字描述）
     const beefItems = [
         {
-            id: "white",
-            name: "白麵包",
-            img: "Assets/img/bread.png",
-            desc: "<strong>主要成分：</strong>小麥麵粉。<br><strong>最佳搭配：</strong>因為味道百搭，幾乎適合所有口味的肉類與醬料，適合口味濃郁、醬汁較多的品項，如肉丸或美乃滋系列。"
+            id: "thick-cut",
+            name: "厚切嫩牛",
+            img: "Assets/img/Thick-cut.png",
+            desc: "特選嫩牛",
+            price: "$157"
         },
         {
-            id: "wheat",
-            name: "小麥麵包",
-            img: "Assets/img/bread.png",
-            desc: "<strong>主要成分：</strong>全麥麵粉、糙米、燕麥、大麥。<br><strong>最佳搭配：</strong>適合搭配鮪魚、素食蔬菜堡、香烤雞肉，或是淋上一點紅酒醋、橄欖油。"
+            id: "grilled",
+            name: "燒烤牛肉",
+            img: "Assets/img/Grilled.png",
+            desc: "香烤牛肉",
+            price: "$147"
+        },
+        {
+            id: "italian beef balls",
+            name: "義大利牛肉丸",
+            img: "Assets/img/Italian beef balls.png",
+            desc: "牛肉丸",
+            price: "$132"
+        },
+        {
+            id: "mexican Spicy Beef",
+            name: "墨西哥辣牛",
+            img: "Assets/img/Mexican Spicy Beef.png",
+            desc: "墨西哥辣牛肉",
+            price: "$118"
+        },
+    ];
+
+    const pigItems = [
+        {
+            id: "ham",
+            name: "火腿",
+            img: "Assets/img/Ham.png",
+            desc: "精選火腿",
+            price: "$108"
+        }
+    ];
+
+    const fishItems = [
+        {
+            id: "tuna",
+            name: "鮪魚",
+            img: "Assets/img/Tuna.png",
+            desc: "鮪魚",
+            price: "$128"
+        }
+    ];
+
+    const comboItems = [
+        {
+            id: "tuna",
+            name: "鮪魚",
+            img: "Assets/img/Tuna.png",
+            desc: "鮪魚",
+            price: "$128"
         }
     ];
 
     let selectedchicken = "";
-    let selectedbeef = ""; // 修正拼寫變數
+    let selectedbeef = "";
+    let selectedpig = "";
+    let selectedfish = "";
+    let selectedcombo = "";
 
     // 3. 渲染雞肉卡片
-    function renderSizeCards() {
+    function renderChickenCards() {
         if (!chickenCardSection) return;
         chickenCardSection.innerHTML = chickenItems.map(item => `
-            <div class="card-summary size-card" data-name="${item.name}">
-                <div class="card-img">
-                    <img src="${item.img}" alt="${item.name}">
-                    <div class="radio-circle"></div> 
-                </div>
-                <div class="card-title">${item.name}</div>
-            </div>
-        `).join('');
-    }
-
-    // 4. 渲染口味卡片（包含描述文字區塊）
-    function renderFlavorCards() {
-        if (!beefCardSection) return;
-        beefCardSection.innerHTML =  beefItems.map(item => `
-            <div class="card-summary flavor-card" data-name="${item.name}">
+            <div class="card-summary chicken-card" data-name="${item.name}">
                 <div class="card-img">
                     <img src="${item.img}" alt="${item.name}">
                     <div class="radio-circle"></div> 
                 </div>
                 <div class="card-title">${item.name}</div>
                 ${item.desc ? `<div class="card-desc">${item.desc}</div>` : ''}
+                ${item.price ? `<div class="card-price">${item.price}</div>` : ''}
             </div>
         `).join('');
     }
 
+    // 4. 渲染口味卡片（包含描述文字區塊）
+    function renderBeefCards() {
+        if (!beefCardSection) return;
+        beefCardSection.innerHTML = beefItems.map(item => `
+            <div class="card-summary beef-card" data-name="${item.name}">
+                <div class="card-img">
+                    <img src="${item.img}" alt="${item.name}">
+                    <div class="radio-circle"></div> 
+                </div>
+                <div class="card-title">${item.name}</div>
+                ${item.desc ? `<div class="card-desc">${item.desc}</div>` : ''}
+                ${item.price ? `<div class="card-price">${item.price}</div>` : ''}
+            </div>
+        `).join('');
+    }
+
+    function renderPigCards() {
+        if (!pigCardSection) return;
+        pigCardSection.innerHTML = pigItems.map(item => `
+            <div class="card-summary pig-card" data-name="${item.name}">
+                <div class="card-img">
+                    <img src="${item.img}" alt="${item.name}">
+                    <div class="radio-circle"></div> 
+                </div>
+                <div class="card-title">${item.name}</div>
+                ${item.desc ? `<div class="card-desc">${item.desc}</div>` : ''}
+                ${item.price ? `<div class="card-price">${item.price}</div>` : ''}
+            </div>
+        `).join('');
+    }
+
+    function renderFishCards() {
+        if (!fishCardSection) return;
+        fishCardSection.innerHTML = fishItems.map(item => `
+            <div class="card-summary fish-card" data-name="${item.name}">
+                <div class="card-img">
+                    <img src="${item.img}" alt="${item.name}">
+                    <div class="radio-circle"></div> 
+                </div>
+                <div class="card-title">${item.name}</div>
+                ${item.desc ? `<div class="card-desc">${item.desc}</div>` : ''}
+                ${item.price ? `<div class="card-price">${item.price}</div>` : ''}
+            </div>
+        `).join('');
+    }
+
+    function renderComboCards() {
+        if (!comboCardSection) return;
+        comboCardSection.innerHTML = comboItems.map(item => `
+            <div class="card-summary Combo-card" data-name="${item.name}">
+                <div class="card-img">
+                    <img src="${item.img}" alt="${item.name}">
+                    <div class="radio-circle"></div> 
+                </div>
+                <div class="card-title">${item.name}</div>
+                ${item.desc ? `<div class="card-desc">${item.desc}</div>` : ''}
+                ${item.price ? `<div class="card-price">${item.price}</div>` : ''}
+            </div>
+        `).join('');
+    }
+
+   
     // 先執行畫面渲染
-    renderSizeCards();
-    renderFlavorCards();
+    renderChickenCards();
+    renderBeefCards();
+    renderPigCards();
+    renderFishCards();
+    renderComboCards();
+
 
     // 5. 檢查是否顯示下一步按鈕（尺寸與口味都必須選擇）
     function checkAndShowNextButton() {
@@ -138,9 +267,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // 存入全域狀態 (step.js)
             if (typeof saveOrderState === 'function') {
-                saveOrderState({ 
-                    size: selectedSize, 
-                    flavor: selectedFlavor 
+                saveOrderState({
+                    size: selectedSize,
+                    flavor: selectedFlavor
                 });
             }
 
